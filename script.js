@@ -1,53 +1,74 @@
-const reactions=[
 
-{
-eq:"2H2 + O2 → 2H2O",
-type:"Combustion 🔥"
+const reactions = {
+
+"HCl+NaOH":{
+eq:"HCl + NaOH → NaCl + H2O",
+type:"Neutralization"
 },
 
-{
-eq:"N2 + 3H2 → 2NH3",
-type:"Synthesis ⚗️"
-},
-
-{
-eq:"CaCO3 → CaO + CO2",
-type:"Decomposition 💥"
-},
-
-{
-eq:"Zn + 2HCl → ZnCl2 + H2",
-type:"Single Displacement 🔁"
-},
-
-{
+"AgNO3+NaCl":{
 eq:"AgNO3 + NaCl → AgCl + NaNO3",
-type:"Double Displacement ⚡"
+type:"Precipitation"
+},
+
+"Zn+HCl":{
+eq:"Zn + 2HCl → ZnCl2 + H2",
+type:"Single Displacement"
+},
+
+"Zn+CuSO4":{
+eq:"Zn + CuSO4 → ZnSO4 + Cu",
+type:"Single Displacement"
 }
 
-]
+}
 
-let current=""
+let lastReaction=""
 
-function generateReaction(){
+function mix(){
 
-let r=reactions[Math.floor(Math.random()*reactions.length)]
+let a=document.getElementById("chem1").value
+let b=document.getElementById("chem2").value
 
-document.getElementById("reaction").innerText=r.eq
+let key=a+"+"+b
+let reverse=b+"+"+a
 
-document.getElementById("type").innerText="Reaction Type: "+r.type
+let result=reactions[key] || reactions[reverse]
 
-current=r.eq
+if(result){
+
+document.getElementById("reaction").innerText=result.eq
+document.getElementById("type").innerText="Reaction type: "+result.type
+lastReaction=result.eq
+
+}else{
+
+document.getElementById("reaction").innerText="No reaction detected"
+document.getElementById("type").innerText=""
+lastReaction=""
+
+}
+
+}
+
+function randomMix(){
+
+let chems=["HCl","NaOH","AgNO3","NaCl","Zn","CuSO4"]
+
+document.getElementById("chem1").value=chems[Math.floor(Math.random()*chems.length)]
+document.getElementById("chem2").value=chems[Math.floor(Math.random()*chems.length)]
+
+mix()
 
 }
 
 function saveFav(){
 
-if(!current)return
+if(!lastReaction)return
 
 let favs=JSON.parse(localStorage.getItem("chemFav"))||[]
 
-favs.push(current)
+favs.push(lastReaction)
 
 localStorage.setItem("chemFav",JSON.stringify(favs))
 
